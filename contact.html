@@ -1,1 +1,74 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamia Bajrić | Kontakt</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Lamia Bajrić</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Početna</a></li>
+        <li><a href="about.html">O meni</a></li>
+        <li><a href="contact.html" class="active">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Kontakt</h1>
+
+    <div class="two-columns">
+      <section class="card">
+        <h2>Pronađi me</h2>
+        <p>Slobodno mi se javi putem e-maila ili društvenih mreža.</p>
+        <ul class="contact-list">
+          <li>
+            <strong>E-mail:</strong>
+            <a href="mailto:lamia.bajric.26@dl.unze.ba">lamia.bajric.26@dl.unze.ba</a>
+          </li>
+          <li>
+            <strong>LinkedIn:</strong>
+            <a href="https://www.linkedin.com/in/lamia-bajrić-0b842b319" target="_blank">Lamia Bajrić</a>
+          </li>
+          <li>
+            <strong>Facebook:</strong>
+            <a href="https://www.facebook.com/profile.php?id=61561047580391" target="_blank">Lamia Bajrić</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Pošalji poruku</h2>
+        <form id="contactForm">
+          <label for="name">Ime i prezime</label>
+          <input type="text" id="name" name="name" placeholder="npr. Amra Hodžić" required>
+
+          <label for="email">E-mail adresa</label>
+          <input type="email" id="email" name="email" placeholder="npr. amra@email.com" required>
+
+          <label for="subject">Predmet poruke</label>
+          <input type="text" id="subject" name="subject" required>
+
+          <label for="message">Poruka</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+
+          <button type="submit" class="btn">Pošalji</button>
+        </form>
+        <p id="formMessage"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Lamia Bajrić · Elektrotehnika i informacione tehnologije, UNZE</p>
+    <p>lamia.bajric.26@dl.unze.ba</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
