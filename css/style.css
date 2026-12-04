@@ -1,12 +1,15 @@
 /* ===== 1. Paleta boja i osnovna podešavanja ===== */
 :root {
-  --primary: #1E3A5F;      /* tamnoplava: navigacija, naslovi */
-  --accent: #3B82F6;       /* svijetloplava: dugmad, linkovi */
-  --accent-hover: #60A5FA; /* hover efekat */
-  --bg: #F0F6FF;           /* pozadina stranice */
-  --card: #FFFFFF;         /* pozadina kartica */
-  --text: #1F2937;         /* glavni tekst */
-  --muted: #5B6B80;        /* sporedni tekst */
+  --bg: #0E0E10;           /* pozadina stranice (skoro crna) */
+  --tile: #1C1C1F;         /* pozadina kartica */
+  --tile-light: #26262A;   /* svjetlija kartica, polja forme */
+  --text: #F2F2F4;         /* glavni tekst (skoro bijela) */
+  --muted: #9A9AA3;        /* sporedni tekst (siva) */
+  --blue: #7FB0E0;         /* nježno plava: akcent */
+  --blue-dark: #1E3A5F;    /* tamnoplava: tekst na plavoj kartici */
+  --beige: #A99B8E;        /* bež kartica */
+  --line: #2E2E33;         /* tanke linije */
+  --radius: 24px;          /* zaobljenost kartica */
 }
 
 * {
@@ -17,7 +20,7 @@
 
 /* ===== 2. Tipografija ===== */
 body {
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -27,67 +30,88 @@ body {
 }
 
 h1 {
-  font-size: 2.4rem;
-  color: var(--primary);
-  margin-bottom: 0.5rem;
+  font-size: 3.2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
 }
 
 h2 {
-  font-size: 1.4rem;
-  color: var(--primary);
+  font-size: 1.3rem;
+  font-weight: 500;
   margin-bottom: 0.8rem;
 }
 
 p {
   margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 a {
-  color: var(--accent);
+  color: var(--blue);
+}
+
+.accent {
+  color: var(--blue);
 }
 
 /* ===== 3. Navigacija (ista na svim stranicama) ===== */
 .navbar {
-  background-color: var(--primary);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
+  max-width: calc(1100px - 2.4rem);
+  margin: 1.2rem auto 0;
+  padding: 0.7rem 0.7rem 0.7rem 1.6rem;
+  background-color: var(--tile);
+  border-radius: 999px;
+  width: calc(100% - 2.4rem);
 }
 
 .logo {
-  color: #FFFFFF;
-  font-size: 1.3rem;
-  font-weight: bold;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 1.5rem;
+  gap: 0.4rem;
 }
 
 .nav-links a {
-  color: #FFFFFF;
+  color: var(--muted);
   text-decoration: none;
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  transition: background-color 0.3s ease;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.nav-links a:hover,
+.nav-links a:hover {
+  color: var(--text);
+  background-color: var(--tile-light);
+}
+
 .nav-links a.active {
-  background-color: var(--accent);
+  color: var(--bg);
+  background-color: var(--text);
 }
 
 /* ===== 4. Glavni sadržaj ===== */
 main {
   flex: 1;
   width: 100%;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: 2rem 1.2rem 3rem;
   animation: fadeIn 0.8s ease;
 }
 
@@ -103,69 +127,171 @@ main {
   }
 }
 
-/* Početna: slika i tekst jedno pored drugog (Flexbox) */
+/* Početna: tekst lijevo, slika desno (Grid) */
 .hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--tile);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 520px;
+  margin-bottom: 1rem;
+}
+
+.hero-text {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.status {
+  display: inline-flex;
   align-items: center;
-  gap: 2.5rem;
-  margin-bottom: 2.5rem;
+  gap: 0.5rem;
+  align-self: flex-start;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.8rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 2rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--blue);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Druga animacija: tačkica lagano "pulsira" */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.hero-photo {
+  position: relative;
 }
 
 .profile-img {
-  width: 260px;
-  height: 320px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 16px;
-  border: 5px solid #FFFFFF;
-  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.2);
+  display: block;
 }
 
-.subtitle {
-  color: var(--muted);
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-/* Istaknute informacije (CSS Grid) */
-.highlight-grid {
+/* Bento mreža kartica (CSS Grid) */
+.bento {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: 1rem;
 }
 
-.highlight {
-  background-color: var(--card);
-  border-top: 4px solid var(--accent);
-  border-radius: 10px;
-  padding: 1.2rem;
-  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+.tile {
+  background-color: var(--tile);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   transition: transform 0.3s ease;
 }
 
-.highlight:hover {
+.tile:hover {
   transform: translateY(-5px);
 }
 
-/* Kartice i raspored u dvije kolone */
+.tile p {
+  margin-bottom: 0;
+}
+
+.tile-big {
+  grid-column: span 2;
+  align-items: center;
+}
+
+.big-text {
+  font-size: 2.6rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.tile-beige,
+.tile-blue {
+  grid-row: span 2;
+  align-items: center;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.tile-beige {
+  background-color: var(--beige);
+}
+
+.tile-beige p {
+  color: #EDE6DE;
+}
+
+.tile-beige strong {
+  color: #FFFFFF;
+}
+
+.tile-blue {
+  background-color: var(--blue);
+}
+
+.tile-blue p {
+  color: var(--blue-dark);
+}
+
+.tile-blue strong {
+  color: #0B1F36;
+}
+
+.stat {
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+}
+
+.tile-wide {
+  grid-column: span 2;
+}
+
+/* Kartice za ostale stranice */
 .card {
-  background-color: var(--card);
-  border-radius: 12px;
-  padding: 1.8rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+  background-color: var(--tile);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1rem;
 }
 
 .two-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 /* Stranica zahvale */
 .thank-you {
   text-align: center;
   max-width: 600px;
-  margin: 2rem auto;
+  margin: 3rem auto;
   padding: 3rem 2rem;
 }
 
@@ -175,14 +301,15 @@ main {
 }
 
 .styled-list li {
-  padding: 0.5rem 0 0.5rem 1.6rem;
+  padding: 0.6rem 0 0.6rem 1.6rem;
   position: relative;
-  border-bottom: 1px solid #E5EDF8;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
 }
 
 .styled-list li::before {
   content: "▸";
-  color: var(--accent);
+  color: var(--blue);
   position: absolute;
   left: 0;
 }
@@ -193,38 +320,39 @@ main {
 
 .contact-list li {
   margin-bottom: 0.8rem;
+  color: var(--muted);
 }
 
 /* ===== 6. Vještine (progress trake) ===== */
 .skill {
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .skill label {
   display: block;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
 }
 
 progress {
   width: 100%;
-  height: 14px;
+  height: 10px;
   border: none;
-  border-radius: 7px;
+  border-radius: 5px;
   overflow: hidden;
-  background-color: #DCE8F8;
+  background-color: var(--tile-light);
 }
 
 progress::-webkit-progress-bar {
-  background-color: #DCE8F8;
+  background-color: var(--tile-light);
 }
 
 progress::-webkit-progress-value {
-  background-color: var(--accent);
+  background-color: var(--blue);
 }
 
 progress::-moz-progress-bar {
-  background-color: var(--accent);
+  background-color: var(--blue);
 }
 
 /* ===== 7. Tabele ===== */
@@ -234,58 +362,69 @@ table {
 }
 
 th {
-  background-color: var(--primary);
-  color: #FFFFFF;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
   text-align: left;
   padding: 0.7rem;
+  border-bottom: 1px solid var(--line);
 }
 
 td {
-  padding: 0.7rem;
-  border-bottom: 1px solid #E5EDF8;
+  padding: 0.8rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
 }
 
 td:first-child {
   white-space: nowrap;
+  color: var(--blue);
 }
 
-tbody tr:nth-child(even) {
-  background-color: #F5F9FF;
+tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--tile-light);
 }
 
 /* ===== 8. Dugmad ===== */
 .buttons {
   display: flex;
-  gap: 1rem;
+  gap: 0.8rem;
   flex-wrap: wrap;
+  margin-top: 1rem;
 }
 
 .btn {
   display: inline-block;
-  background-color: var(--accent);
-  color: #FFFFFF;
-  border: 2px solid var(--accent);
-  padding: 0.7rem 1.5rem;
-  border-radius: 8px;
-  font-size: 1rem;
+  background-color: var(--text);
+  color: var(--bg);
+  border: 1px solid var(--text);
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-family: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
 }
 
 .btn:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background-color: var(--blue);
+  border-color: var(--blue);
   transform: scale(1.05);
 }
 
 .btn-outline {
   background-color: transparent;
-  color: var(--accent);
+  color: var(--text);
+  border-color: var(--line);
 }
 
 .btn-outline:hover {
-  color: #FFFFFF;
+  color: var(--bg);
 }
 
 /* ===== 9. Forma ===== */
@@ -295,66 +434,102 @@ form {
 }
 
 form label {
-  font-weight: 600;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
 }
 
 input,
 textarea {
   font-family: inherit;
   font-size: 1rem;
-  padding: 0.7rem;
-  margin-bottom: 1rem;
-  border: 2px solid #C9D8EC;
-  border-radius: 8px;
+  color: var(--text);
+  background-color: var(--tile-light);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   transition: border-color 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #66666E;
 }
 
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--blue);
+}
+
+form .btn {
+  align-self: flex-start;
 }
 
 /* ===== 10. Podnožje ===== */
 footer {
-  background-color: var(--primary);
-  color: #FFFFFF;
   text-align: center;
-  padding: 1.2rem;
-  font-size: 0.9rem;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
 }
 
 footer p {
   margin-bottom: 0.2rem;
 }
 
-/* ===== 11. Responsive dizajn (mobiteli i tableti) ===== */
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-
-  .nav-links {
-    gap: 0.5rem;
-  }
-
+/* ===== 11. Responsive dizajn (tableti i mobiteli) ===== */
+@media (max-width: 900px) {
   .hero {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .buttons {
-    justify-content: center;
-  }
-
-  .highlight-grid,
-  .two-columns {
     grid-template-columns: 1fr;
   }
 
+  .hero-photo {
+    order: -1;
+    height: 420px;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.6rem;
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+
   h1 {
-    font-size: 1.9rem;
+    font-size: 2.4rem;
+  }
+
+  .hero-text {
+    padding: 2rem 1.5rem;
+  }
+
+  .big-text {
+    font-size: 2rem;
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .tile-big,
+  .tile-wide {
+    grid-column: span 1;
+  }
+
+  .tile-beige,
+  .tile-blue {
+    grid-row: span 1;
+    min-height: 180px;
   }
 }
